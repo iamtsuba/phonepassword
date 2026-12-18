@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https:; connect-src https://www.wikidata.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https:; connect-src https://www.wikidata.org; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PhonePassword">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>PhonePassword</title>
 <link id="fav" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234f46e5%22%2F%3E%3Cpath%20d%3D%22M32%208V52M13%2041L51%2019M13%2019L51%2041%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27.5%2033v-5a4.5%204.5%200%200%201%209%200v5%22%20fill%3D%22none%22%20stroke%3D%22%23fbbf24%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2232%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%223%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%234f46e5%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2238.2%22%20r%3D%222.1%22%20fill%3D%22%234f46e5%22%2F%3E%3Crect%20x%3D%2231.2%22%20y%3D%2238.8%22%20width%3D%221.6%22%20height%3D%224%22%20rx%3D%22.8%22%20fill%3D%22%234f46e5%22%2F%3E%3C%2Fsvg%3E">
-<link id="touch" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234f46e5%22%2F%3E%3Cpath%20d%3D%22M32%208V52M13%2041L51%2019M13%2019L51%2041%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27.5%2033v-5a4.5%204.5%200%200%201%209%200v5%22%20fill%3D%22none%22%20stroke%3D%22%23fbbf24%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2232%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%223%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%234f46e5%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2238.2%22%20r%3D%222.1%22%20fill%3D%22%234f46e5%22%2F%3E%3Crect%20x%3D%2231.2%22%20y%3D%2238.8%22%20width%3D%221.6%22%20height%3D%224%22%20rx%3D%22.8%22%20fill%3D%22%234f46e5%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#f4f5fa;--card:#fff;--tx:#1b1d2a;--mut:#6b7080;--ac:#4f46e5;--acx:#fff;--bd:#e1e3ee;--err:#d93a3a;--in:#f4f5fa}
 @media(prefers-color-scheme:dark){:root{--bg:#0f111a;--card:#1a1d2b;--tx:#eceef7;--mut:#9aa0b4;--bd:#2a2e42;--ac:#7c75ff;--acx:#0f111a;--in:#12141f}}
@@ -48,6 +53,13 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .tile.hasimg img{opacity:1}
 .tile.hasimg .ltr{display:none}
 .empty{text-align:center;color:var(--mut);padding:40px 24px}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--bd);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:48px;min-width:76px;padding:0 18px;border-radius:24px;border:1px solid var(--bd);background:var(--in);font-weight:600;font-size:15px;white-space:nowrap}
+.tab.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.tab small{opacity:.7;margin-left:7px;font-weight:400}
+body.hastabs #fab{bottom:calc(78px + env(safe-area-inset-bottom))}
+body.hastabs .grid{padding-bottom:180px}
 #fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;background:var(--ac);color:var(--acx);font-size:32px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 /* dialogues */
 dialog{overflow:auto;border:0;border-radius:20px;padding:0;width:min(92vw,420px);background:var(--card);color:var(--tx);box-shadow:0 10px 40px rgba(0,0,0,.35);max-height:90vh}
@@ -140,6 +152,7 @@ ol.hint{padding-left:20px;margin:0;display:grid;gap:4px}
     <div id="grid" class="grid"></div>
     <p id="empty" class="empty" hidden>Aucun compte pour l'instant.<br>Appuie sur + pour en ajouter un.</p>
   </main>
+  <nav id="tabs" hidden aria-label="Utilisateurs"></nav>
   <button id="fab" type="button" aria-label="Ajouter">+</button>
 </div>
 
@@ -177,6 +190,12 @@ ol.hint{padding-left:20px;margin:0;display:grid;gap:4px}
       <button class="sb" id="fgen" type="button">Générer</button>
     </div>
   </div>
+  <div class="field">
+    <label for="fusr">Utilisateur</label>
+    <input id="fusr" type="text" list="users" autocomplete="off" autocapitalize="words" maxlength="24" placeholder="ex : Papa, Maman… (facultatif)">
+    <datalist id="users"></datalist>
+    <div class="chips" id="uchips"></div>
+  </div>
   <div class="actions">
     <button class="btn" id="fcancel" type="button">Annuler</button>
     <button class="btn primary" type="submit">Enregistrer</button>
@@ -188,6 +207,7 @@ ol.hint{padding-left:20px;margin:0;display:grid;gap:4px}
   <button class="btn primary" id="mshare" type="button">Envoyer vers Google Drive</button>
   <button class="btn" id="mxl" type="button">Télécharger en Excel</button>
   <button class="btn" id="mxi" type="button">Importer un fichier Excel</button>
+  <button class="btn" id="minst" type="button">Installer l'application</button>
   <button class="btn" id="mchg" type="button">Changer le code</button>
   <button class="btn" id="mlock" type="button">Verrouiller</button>
   <button class="btn danger" id="mdel" type="button">Supprimer mon compte</button>
@@ -207,6 +227,16 @@ ol.hint{padding-left:20px;margin:0;display:grid;gap:4px}
   <p class="hint">Le compte « <b id="dname"></b> » et toutes ses données seront effacés de cet appareil, définitivement. Les fichiers Excel déjà envoyés vers Drive ou téléchargés ne sont pas supprimés : ils permettent de le restaurer.</p>
   <button class="btn danger" id="dconfirm" type="button">Supprimer définitivement</button>
   <button class="btn" id="dcancel" type="button">Annuler</button>
+</div></dialog>
+
+<dialog id="dinst"><div class="box">
+  <h2>Installer l'application</h2>
+  <p class="hint">Ouvre PhonePassword dans le navigateur de la tablette, puis :</p>
+  <ol class="hint">
+    <li><b>Android (Chrome)</b> : menu ⋮ → « Installer l'application » (ou « Ajouter à l'écran d'accueil »)</li>
+    <li><b>iPad (Safari)</b> : bouton Partager → « Sur l'écran d'accueil »</li>
+  </ol>
+  <button class="btn primary" id="iok" type="button">OK</button>
 </div></dialog>
 
 <dialog id="dinfo"><div class="box">
@@ -264,11 +294,7 @@ const LOGO_URI='data:image/svg+xml,'+encodeURIComponent(LOGO_SVG);
 $('#biglogo').src=LOGO_URI;
 $('#hlogo').src=LOGO_URI;
 $('#fav').href=LOGO_URI;
-(()=>{ // icône d'écran d'accueil (PNG) générée depuis le SVG
-  const i=new Image();
-  i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(i,0,0,180,180);$('#touch').href=c.toDataURL('image/png')}catch{}};
-  i.src=LOGO_URI;
-})();
+
 
 /* ---------- utilitaires ---------- */
 let LS='passe.vault.v1';
@@ -301,7 +327,7 @@ async function copy(text,label){
 }
 
 /* ---------- coffre chiffré (AES-GCM + PBKDF2) ---------- */
-let key=null, salt=null, curIter=ITER, entries=[], curPin='';
+let key=null, salt=null, curIter=ITER, entries=[], curPin='', curTab='all';
 
 async function derive(pw,saltBytes,iter){
   const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
@@ -313,7 +339,7 @@ async function openPayload(p,pw){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(p.iv)},k,unb64(p.data));
   const list=JSON.parse(dec.decode(pt));
   if(!Array.isArray(list))throw new Error('format');
-  return {k,s,iter,list:list.filter(x=>x&&((x.del===true&&x.id)||(typeof x.name==='string'&&typeof x.email==='string'&&typeof x.pw==='string'))).map(x=>({id:String(x.id||uid()),name:typeof x.name==='string'?x.name:'',email:typeof x.email==='string'?x.email:'',pw:typeof x.pw==='string'?x.pw:'',domain:typeof x.domain==='string'?x.domain:'',logo:typeof x.logo==='string'?x.logo:undefined,logoV:Number(x.logoV)||undefined,del:x.del===true||undefined,t:Number(x.t)||Date.now(),u:Number(x.u)||Number(x.t)||0}))};
+  return {k,s,iter,list:list.filter(x=>x&&((x.del===true&&x.id)||(typeof x.name==='string'&&typeof x.email==='string'&&typeof x.pw==='string'))).map(x=>({id:String(x.id||uid()),name:typeof x.name==='string'?x.name:'',email:typeof x.email==='string'?x.email:'',pw:typeof x.pw==='string'?x.pw:'',domain:typeof x.domain==='string'?x.domain:'',usr:typeof x.usr==='string'?x.usr.trim().slice(0,24):'',logo:typeof x.logo==='string'?x.logo:undefined,logoV:Number(x.logoV)||undefined,del:x.del===true||undefined,t:Number(x.t)||Date.now(),u:Number(x.u)||Number(x.t)||0}))};
 }
 async function persist(){
   if(!key)throw new Error('locked');
@@ -454,7 +480,7 @@ $('#newform').addEventListener('submit',ev=>{
   lockPad=pinPad($('#padhost'),onLockPin);
 });
 function showLock(){
-  key=null;salt=null;entries=[];curPin='';firstPin='';clearTimeout(idleT);
+  key=null;salt=null;entries=[];curPin='';curTab='all';firstPin='';clearTimeout(idleT);
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   $('#grid').replaceChildren();$('#q').value='';
   $('#app').hidden=true;$('#lock').hidden=false;
@@ -670,9 +696,28 @@ async function upgradeLogos(){
 }
 
 /* ---------- liste ---------- */
+const userOf=e=>(e.usr||'').trim();
+function allUsers(){
+  const s=new Set();entries.forEach(e=>{if(!e.del&&userOf(e))s.add(userOf(e))});
+  return [...s].sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
+}
+function renderTabs(){
+  const users=allUsers(),live=entries.filter(e=>!e.del),none=live.filter(e=>!userOf(e)).length;
+  document.body.classList.toggle('hastabs',users.length>0);
+  const nav=$('#tabs');nav.hidden=!users.length;
+  if(!users.length){curTab='all';return}
+  if(curTab.startsWith('u:')&&!users.includes(curTab.slice(2)))curTab='all';
+  if(curTab==='none'&&!none)curTab='all';
+  const mk=(id,label,n)=>el('button',{class:'tab'+(curTab===id?' on':''),type:'button',onclick:()=>{curTab=id;render();scrollTo(0,0)}},label,el('small',{},String(n)));
+  nav.replaceChildren(mk('all','Tous',live.length),
+    ...users.map(u=>mk('u:'+u,u,live.filter(e=>userOf(e)===u).length)),
+    ...(none?[mk('none','Autres',none)]:[]));
+}
+const inTab=e=>curTab==='all'||(curTab==='none'?!userOf(e):'u:'+userOf(e)===curTab);
 function render(){
+  renderTabs();
   const q=fold($('#q').value);
-  const list=entries.filter(e=>!e.del).sort((a,b)=>a.name.localeCompare(b.name,'fr',{sensitivity:'base'}))
+  const list=entries.filter(e=>!e.del&&inTab(e)).sort((a,b)=>a.name.localeCompare(b.name,'fr',{sensitivity:'base'}))
     .filter(e=>!q||fold(e.name).includes(q)||fold(e.email).includes(q));
   $('#grid').replaceChildren(...list.map(e=>el('button',{class:'app',type:'button',onclick:()=>openView(e)},tile(e),el('span',{},e.name))));
   $('#empty').hidden=entries.some(e=>!e.del);
@@ -694,7 +739,7 @@ function row(label,val,secret){
 }
 function openView(e){
   cur=e;
-  $('#vhead').replaceChildren(tile(e),el('h2',{},e.name));
+  $('#vhead').replaceChildren(tile(e),el('div',{},el('h2',{},e.name),...(userOf(e)?[el('div',{class:'hint'},'👤 '+userOf(e))]:[])));
   $('#vrows').replaceChildren(row('Email / identifiant',e.email,false),row('Mot de passe',e.pw,true));
   const b=$('#vdel');b.textContent='Supprimer';b.dataset.arm='';clearTimeout(delT);
   $('#dview').showModal();
@@ -716,6 +761,15 @@ function renderEmails(){
   const list=Object.keys(count).filter(m=>m.includes('@')).sort((a,b)=>count[b]-count[a]||a.localeCompare(b));
   $('#emails').replaceChildren(...list.map(m=>el('option',{value:m})));
   $('#chips').replaceChildren(...list.map(m=>el('button',{class:'chip',type:'button',onclick:()=>{$('#femail').value=m}},m)));
+}
+function renderUsers(){
+  const us=allUsers();
+  $('#users').replaceChildren(...us.map(u=>el('option',{value:u})));
+  $('#uchips').replaceChildren(...us.map(u=>el('button',{class:'chip',type:'button',onclick:()=>{$('#fusr').value=u}},u)));
+}
+function normUser(v){
+  v=v.trim().replace(/\s+/g,' ').slice(0,24);
+  return allUsers().find(u=>fold(u)===fold(v))||v;
 }
 function updatePreview(){
   $('#fprev').replaceChildren(tile({name:$('#fname').value||'?',domain:fstate.domain,logo:fstate.logo}),el('span',{class:'pedit'},'✎'));
@@ -779,7 +833,8 @@ function openForm(e){
   $('#fpw').type='password';$('#feye').textContent='Voir';
   fstate={name:e?e.name:'',domain:e?e.domain:'',logo:e?e.logo:'',done:!!(e&&e.logoV===LOGO_V)};tok++;
   $('#fstat').textContent=e&&e.domain?e.domain:'';
-  renderEmails();updatePreview();
+  $('#fusr').value=e?userOf(e):(curTab.startsWith('u:')?curTab.slice(2):'');
+  renderEmails();renderUsers();updatePreview();
   $('#dform').showModal();
   if(!e)setTimeout(()=>$('#fname').focus(),50);
 }
@@ -795,7 +850,7 @@ $('#fform').addEventListener('submit',async ev=>{
   if(!e){e={id:uid(),t:Date.now(),domain:'',logo:'',logoV:undefined};entries.push(e)}
   e.u=Date.now();
   const renamed=e.name!==name;
-  e.name=name;e.email=email;e.pw=pw;
+  e.name=name;e.email=email;e.pw=pw;e.usr=normUser($('#fusr').value);
   let pending=false;
   if(fstate.name===name){e.domain=fstate.domain;e.logo=fstate.logo;e.logoV=fstate.done?LOGO_V:undefined}
   else if(renamed||!e.domain){e.domain='';e.logo='';e.logoV=undefined;pending=true}
@@ -850,7 +905,7 @@ function mergeIn(remote){
     const i=idx.get(r.id),l=entries[i];
     const newer=(r.u||0)>(l.u||0);
     const edited=(r.u||0)===(l.u||0)&&(r.name!==l.name||r.email!==l.email||r.pw!==l.pw||!!r.del!==!!l.del); // modifié à la main dans Excel
-    if(newer||edited){entries[i]={...r,logo:r.logo||l.logo,domain:r.domain||l.domain,logoV:l.logoV||r.logoV};changed=true}
+    if(newer||edited){entries[i]={...r,usr:r.usr||l.usr,logo:r.logo||l.logo,domain:r.domain||l.domain,logoV:l.logoV||r.logoV};changed=true}
   }
   return changed;
 }
@@ -919,11 +974,11 @@ function sheetXml(rows,widths,hdr){
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+cols+'<sheetData>'+body+'</sheetData></worksheet>';
 }
 async function buildXlsx(list,k,saltB64,iter,pseudo){
-  const rows=[['Nom','Email ou identifiant','Mot de passe (chiffré)','Logo','ID','Modifié','Supprimé']];
+  const rows=[['Nom','Email ou identifiant','Mot de passe (chiffré)','Logo','ID','Modifié','Supprimé','Utilisateur']];
   for(const e of list){
     const u=new Date(e.u||e.t||0).toISOString();
-    if(e.del)rows.push(['','','','',e.id,u,'1']);
-    else rows.push([e.name,e.email,await encCell(k,e.pw),e.logo||'',e.id,u,'']);
+    if(e.del)rows.push(['','','','',e.id,u,'1','']);
+    else rows.push([e.name,e.email,await encCell(k,e.pw),e.logo||'',e.id,u,'',e.usr||'']);
   }
   const info=[['PhonePassword'],['Version','1'],['Pseudo',pseudo||''],['Sel',saltB64],['Itérations',String(iter)],['Note','Les mots de passe sont chiffrés avec ton code à 6 chiffres. Pour ajouter un compte, ajoute une ligne (Nom, Email, Mot de passe en clair) : elle sera chiffrée à la prochaine synchronisation. Ne modifie pas les colonnes ID et Modifié.']];
   const NS='http://schemas.openxmlformats.org/';
@@ -934,7 +989,7 @@ async function buildXlsx(list,k,saltB64,iter,pseudo){
     ['xl/workbook.xml',X+'<workbook xmlns="'+NS+'spreadsheetml/2006/main" xmlns:r="'+NS+'officeDocument/2006/relationships"><sheets><sheet name="Comptes" sheetId="1" r:id="rId1"/><sheet name="Info" sheetId="2" r:id="rId2"/></sheets></workbook>'],
     ['xl/_rels/workbook.xml.rels',X+'<Relationships xmlns="'+NS+'package/2006/relationships"><Relationship Id="rId1" Type="'+NS+'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+NS+'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="'+NS+'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
     ['xl/styles.xml',X+'<styleSheet xmlns="'+NS+'spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
-    ['xl/worksheets/sheet1.xml',sheetXml(rows,[24,34,60,40,20,26,10],true)],
+    ['xl/worksheets/sheet1.xml',sheetXml(rows,[24,34,60,40,20,26,10,20],true)],
     ['xl/worksheets/sheet2.xml',sheetXml(info,[18,60])]
   ].map(([name,x])=>({name,data:enc.encode(x)}));
   return zipStore(files);
@@ -977,12 +1032,12 @@ async function readXlsx(buf,resolveKey){
   if(hi<0)return [];
   const H=(main[hi]||[]).map(x=>fold(x||''));
   const ix=(f,d)=>{const i=H.findIndex(f);return i>=0?i:d};
-  const cN=ix(h=>h.startsWith('nom'),0),cE=ix(h=>h.includes('mail')||h.includes('identifiant'),1),cP=ix(h=>h.includes('mot de passe')||h.includes('password')||h==='mdp',2),cL=ix(h=>h.startsWith('logo'),3),cI=ix(h=>h==='id',4),cM=ix(h=>h.startsWith('modif'),5),cD=ix(h=>h.startsWith('supprim'),6);
+  const cN=ix(h=>h.startsWith('nom'),0),cE=ix(h=>h.includes('mail')||h.includes('identifiant'),1),cP=ix(h=>h.includes('mot de passe')||h.includes('password')||h==='mdp',2),cL=ix(h=>h.startsWith('logo'),3),cI=ix(h=>h==='id',4),cM=ix(h=>h.startsWith('modif'),5),cD=ix(h=>h.startsWith('supprim'),6),cU=ix(h=>h.startsWith('utilisateur'),7);
   const items=[];
   for(let i=hi+1;i<main.length;i++){
     const r=main[i];if(!r)continue;
     const g=c=>r[c]!=null?String(r[c]):'';
-    items.push({name:g(cN).trim(),email:g(cE).trim(),pw:g(cP),logo:g(cL).trim(),id:g(cI).trim(),u:parseU(g(cM)),del:/^(1|oui|true|x)$/i.test(g(cD).trim())});
+    items.push({name:g(cN).trim(),email:g(cE).trim(),pw:g(cP),logo:g(cL).trim(),id:g(cI).trim(),usr:g(cU).trim().slice(0,24),u:parseU(g(cM)),del:/^(1|oui|true|x)$/i.test(g(cD).trim())});
   }
   const sample=(items.find(x=>!x.del&&x.pw.startsWith('enc:v1:'))||{}).pw;
   const k=sample?await resolveKey({salt:info['sel']||'',iter:Number(info['iterations'])||ITER},sample):null;
@@ -992,7 +1047,7 @@ async function readXlsx(buf,resolveKey){
     if(!it.name)continue;
     let pw=it.pw;
     if(pw.startsWith('enc:v1:')){try{pw=await decCell(k,pw)}catch{throw new Error('Code incorrect ou fichier modifié')}}
-    list.push({id:it.id||uid(),name:it.name,email:it.email,pw,domain:'',logo:it.logo,logoV:it.logo?LOGO_V:undefined,t:it.u||Date.now(),u:it.id?(it.u||0):Date.now()});
+    list.push({id:it.id||uid(),name:it.name,email:it.email,usr:it.usr,pw,domain:'',logo:it.logo,logoV:it.logo?LOGO_V:undefined,t:it.u||Date.now(),u:it.id?(it.u||0):Date.now()});
   }
   list.pseudo=info['pseudo']||'';
   return list;
@@ -1104,6 +1159,21 @@ $('#afile').addEventListener('change',async ev=>{
   }catch(e){toast(e.message)}
 });
 $('#iclose').addEventListener('click',()=>$('#dinfo').close());
+
+/* ---------- installation en application (PWA) ---------- */
+let installEv=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e});
+addEventListener('appinstalled',()=>{installEv=null;$('#minst').hidden=true});
+if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)$('#minst').hidden=true;
+$('#minst').addEventListener('click',async()=>{
+  $('#dmenu').close();
+  if(installEv){const ev=installEv;installEv=null;ev.prompt();try{await ev.userChoice}catch{}return}
+  $('#dinst').showModal();
+});
+$('#iok').addEventListener('click',()=>$('#dinst').close());
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 
 /* ---------- dialogues : fermeture au clic sur le fond ---------- */
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.id!=='dpw'&&d.id!=='dpin')d.close()}));
