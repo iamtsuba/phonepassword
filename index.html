@@ -43,6 +43,10 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .hb{width:42px;height:42px;border-radius:12px;border:1px solid var(--bd);background:var(--card);font-size:18px}
 .search{padding:0 16px 6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 6px;padding:12px 12px 120px}
+.grid.secs{display:block}
+.uh{margin:14px 4px 8px;font-size:17px;font-weight:700}
+.uh small{color:var(--mut);font-weight:500;font-size:14px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 6px}
 .app{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;padding:0;min-width:0}
 .app span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;max-width:84px;word-break:break-word}
 .tile{position:relative;width:62px;height:62px;border-radius:16px;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.15)}
@@ -719,7 +723,19 @@ function render(){
   const q=fold($('#q').value);
   const list=entries.filter(e=>!e.del&&inTab(e)).sort((a,b)=>a.name.localeCompare(b.name,'fr',{sensitivity:'base'}))
     .filter(e=>!q||fold(e.name).includes(q)||fold(e.email).includes(q));
-  $('#grid').replaceChildren(...list.map(e=>el('button',{class:'app',type:'button',onclick:()=>openView(e)},tile(e),el('span',{},e.name))));
+  const btn=e=>el('button',{class:'app',type:'button',onclick:()=>openView(e)},tile(e),el('span',{},e.name));
+  const g=$('#grid'),sect=curTab==='all'&&allUsers().length>0;
+  g.classList.toggle('secs',sect);
+  if(!sect)g.replaceChildren(...list.map(btn));
+  else{
+    const groups=[...allUsers(),''],out=[];
+    groups.forEach(u=>{
+      const items=list.filter(e=>userOf(e)===u);
+      if(!items.length)return;
+      out.push(el('h3',{class:'uh'},(u||'Autres')+' ',el('small',{},'('+items.length+')')),el('div',{class:'sgrid'},...items.map(btn)));
+    });
+    g.replaceChildren(...out);
+  }
   $('#empty').hidden=entries.some(e=>!e.del);
 }
 $('#q').addEventListener('input',render);
